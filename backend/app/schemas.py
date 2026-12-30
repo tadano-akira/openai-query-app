@@ -43,7 +43,7 @@ class ModeOut(BaseModel):
     id: str
     label: str
     description: str
-    # 対応モデル（gpt-5 系）にだけ付ける API パラメータ
+    # 対応モデル（gpt-5 系、gpt-6 系）にだけ付ける API パラメータ
     verbosity: str | None
     reasoning_effort: str | None
 

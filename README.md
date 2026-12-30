@@ -301,7 +301,7 @@ Microsoft Presidio Analyzer（`presidio` コンテナ、ホストには非公開
 | モード | ID | 内容 |
 | --- | --- | --- |
 | 標準 | `standard` | 基本ルールのみ（モード導入前と同じ指示） |
-| トークン節約 | `token-saver` | 簡略化した日本語で要点だけ答える。gpt-5 系では `text.verbosity` と `reasoning.effort` も `low` にする |
+| トークン節約 | `token-saver` | 簡略化した日本語で要点だけ答える。gpt-5 系と gpt-6 系では `text.verbosity` と `reasoning.effort` も `low` にする |
 | ビジネス | `business` | ビジネスシーン向けの丁寧な文体と「結論→根拠→補足」の構成 |
 | やさしく説明 | `easy` | 専門知識がない人向けに、たとえを交えて順を追って説明する |
 
@@ -318,7 +318,7 @@ reasoning_effort: low          # 任意: minimal / low / medium / high
 ## 回答スタイル: …（本文がそのまま指示になる）
 ```
 
-- `verbosity` / `reasoning_effort` は対応モデル（gpt-5 系）にだけ付ける。gpt-4.1 系は 400 エラーになるため指示文だけを適用する。
+- `verbosity` / `reasoning_effort` は対応モデル（gpt-5 系、gpt-6 系）にだけ付ける。gpt-4.1 系は 400 エラーになるため指示文だけを適用する。
 - `<!-- -->` のコメントは読み込み時に除去され、モデルには送られない。
 - 指示文とパラメータのハッシュを `prompt_version` として実行ごとに記録する。Langfuse にもモードと版を送る。
 - サイドバーの「モード別の実績」で、モード×モデル×検索有無ごとの出力トークン・文字数・料金・時間を比較できる。
@@ -353,8 +353,8 @@ reasoning_effort: low          # 任意: minimal / low / medium / high
 | 変数 | 既定 | 内容 |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | なし | 必須 |
-| `OPENAI_MODEL` | `gpt-5.5` | 既定モデル |
-| `OPENAI_MODELS` | `gpt-5.5,gpt-5.6-sol,gpt-5.6-terra,gpt-5.6-luna,gpt-5.4,gpt-5.4-mini,gpt-5.4-nano,gpt-4.1,gpt-4.1-mini` | 画面で選択できるモデル（カンマ区切り） |
+| `OPENAI_MODEL` | `gpt-6-luna` | 既定モデル |
+| `OPENAI_MODELS` | `gpt-6-luna,gpt-5.5,gpt-5.6-sol,gpt-5.6-terra,gpt-5.6-luna,gpt-5.4,gpt-5.4-mini,gpt-5.4-nano,gpt-4.1,gpt-4.1-mini` | 画面で選択できるモデル（カンマ区切り） |
 | `OPENAI_TIMEOUT_SECONDS` | `90` | API タイムアウト（Cloudflare Tunnel の 100 秒制限より短く） |
 | `OPENAI_MAX_RETRIES` | `0` | 自動再試行回数（429 / 5xx / 接続エラーのみ対象） |
 | `MAX_OUTPUT_TOKENS` | `8000` | 出力上限（推論トークンを含む） |

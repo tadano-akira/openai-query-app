@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 
+from app.config import Settings
 from app.schemas import UsagePeriod, UsageSummary
 from app.services import pricing
 from app.services.usage import exceeded_reason, period_starts
@@ -16,6 +17,13 @@ def test_call_cost_splits_cached_input_and_includes_output():
 def test_call_cost_uses_long_context_price_above_threshold():
     cost = pricing.call_cost_usd("gpt-5.5", 300_000, 0, 0)
     assert cost == pytest.approx(300_000 * 10 / 1_000_000)
+
+
+def test_default_model_is_priced():
+    # gpt-6-luna: input $0.10 / cached $0.01 / output $0.50 per 1M
+    cost = pricing.call_cost_usd("gpt-6-luna", 10_000, 4_000, 1_000)
+    assert cost == pytest.approx((6_000 * 0.10 + 4_000 * 0.01 + 1_000 * 0.50) / 1_000_000)
+    assert Settings.model_fields["openai_model"].default in pricing.PRICES
 
 
 def test_run_cost_adds_web_search_calls_and_unknown_model_is_none():

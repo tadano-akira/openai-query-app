@@ -2,7 +2,7 @@
 label: トークン節約
 description: 要点だけを簡略化した日本語で答える。回答の長さと推論の量も抑える
 order: 2
-# 対応モデル（gpt-5 系）では API パラメータも絞る。gpt-4.1 系では指示のみ適用
+# 対応モデル（gpt-5 系、gpt-6 系）では API パラメータも絞る。gpt-4.1 系では指示のみ適用
 verbosity: low
 reasoning_effort: low
 ---

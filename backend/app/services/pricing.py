@@ -1,6 +1,7 @@
 """モデル別単価による推定料金の計算。
 
-単価は https://developers.openai.com/api/docs/pricing の Standard tier（2026-10-12 確認）。
+単価は https://developers.openai.com/api/docs/pricing の Standard tier（2026-10-12 確認、gpt-6-luna は 2026-12-30 確認）。
+gpt-6-luna のキャッシュ書き込み（$0.125）は区別せず、通常の入力単価で計算する。
 OpenAI の請求額そのものではなく、API が返す使用量からの推定値として扱う。
 """
 
@@ -28,6 +29,7 @@ class ModelPrice:
 
 
 PRICES: dict[str, ModelPrice] = {
+    "gpt-6-luna": ModelPrice(Price(0.10, 0.01, 0.50), Price(0.20, 0.02, 0.75)),
     "gpt-5.5": ModelPrice(Price(5.00, 0.50, 30.00), Price(10.00, 1.00, 45.00)),
     "gpt-5.6-sol": ModelPrice(Price(4.00, 0.40, 20.00)),
     "gpt-5.6-terra": ModelPrice(Price(2.00, 0.20, 12.00)),

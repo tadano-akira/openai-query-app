@@ -53,7 +53,7 @@ LANGFUSE_INIT_USER_PASSWORD={secrets.token_urlsafe(18)}
         ROOT / ".env",
         f"""# アプリ用設定（自動生成・Git管理外）
 OPENAI_API_KEY=
-OPENAI_MODEL=gpt-5.5
+OPENAI_MODEL=gpt-6-luna
 
 POSTGRES_PASSWORD={secrets.token_hex(16)}
 

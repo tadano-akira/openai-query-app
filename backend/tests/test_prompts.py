@@ -51,7 +51,7 @@ def test_parse_mode_strips_comments_and_validates(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize(
     ("model", "expected"),
-    [("gpt-5.6-luna", True), ("gpt-5.5", True), ("gpt-4.1", False), ("gpt-4.1-mini", False)],
+    [("gpt-6-luna", True), ("gpt-5.6-luna", True), ("gpt-5.5", True), ("gpt-4.1", False), ("gpt-4.1-mini", False)],
 )
 def test_mode_params_only_for_supported_models(model, expected):
     req = openai_io.build_request(

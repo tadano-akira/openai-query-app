@@ -36,7 +36,7 @@ def normalize_search_domain(url: str) -> str:
 
 def supports_reasoning_params(model: str) -> bool:
     """text.verbosity / reasoning.effort を受け付けるモデルか（gpt-4.1 系は 400 になる。2026-10-12 確認）。"""
-    return model.startswith("gpt-5")
+    return model.startswith(("gpt-5", "gpt-6"))
 
 
 def build_request(

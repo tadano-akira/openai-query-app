@@ -9,9 +9,9 @@ class Settings(BaseSettings):
     database_url: str
 
     openai_api_key: str = ""
-    openai_model: str = "gpt-5.5"
+    openai_model: str = "gpt-6-luna"
     # 画面で選択できるモデル（カンマ区切り）。openai_model は常に含める
-    openai_models: str = "gpt-5.5,gpt-5.6-sol,gpt-5.6-terra,gpt-5.6-luna,gpt-5.4,gpt-5.4-mini,gpt-5.4-nano,gpt-4.1,gpt-4.1-mini"
+    openai_models: str = "gpt-6-luna,gpt-5.5,gpt-5.6-sol,gpt-5.6-terra,gpt-5.6-luna,gpt-5.4,gpt-5.4-mini,gpt-5.4-nano,gpt-4.1,gpt-4.1-mini"
     # Cloudflare Tunnel 経由の配信は 100 秒で打ち切られるため、それより短くする
     openai_timeout_seconds: float = 90.0
     # 自動再試行は既定で行わない（重複課金を避ける）。対象は 429 / 5xx / 接続エラーのみ
